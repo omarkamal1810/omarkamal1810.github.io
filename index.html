@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omar Kamal | Software Engineer">
+<meta property="og:description" content="Software engineer (.NET, full-stack). Rebuilt a legacy hospital and pharmacy suite as web apps and built its integrations with lab analyzers, card terminals, WhatsApp Business and ZATCA.">
+<meta property="og:url" content="https://omarkamal1810.github.io/">
+<meta property="og:image" content="https://omarkamal1810.github.io/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="photo.jpg">
+<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><title>Omar Kamal — Software Engineer</title>
+<meta name="description" content="Omar Kamal, software engineer (.NET, full-stack) in Al-Khobar. Rebuilt a legacy hospital and pharmacy suite as web apps and built its integrations: lab analyzers, card terminals, WhatsApp Business and ZATCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky identity column on the left, a scrolling engineering log on the right; stacks to one column on phones. */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --ink:#0E1B2A; --muted:#45525F; --line:#DAE0E5;
+  --accent:#0A6A8C; --accent-soft:#E1EFF4; --signal:#B86E00; --ok:#1B7F46;
+  --code-bg:#0F1A24; --code-ink:#CFE3EC; --code-dim:#6F8796; --code-key:#7FD0EC; --code-val:#F3C36B;
+  --f-sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --step--1:.8125rem; --step-0:1rem; --step-1:1.1875rem; --step-2:1.5rem; --step-3:2.25rem; --step-4:3.25rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1117; --surface:#111A22; --ink:#E5ECF1; --muted:#A3B2BF; --line:#21303C;
+  --accent:#4FB7DC; --accent-soft:#12303D; --signal:#F0B34A; --ok:#4DC27E;
+  --code-bg:#070C11; --code-ink:#CFE3EC; --code-dim:#5E7584; --code-key:#7FD0EC; --code-val:#F3C36B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1117; --surface:#111A22; --ink:#E5ECF1; --muted:#A3B2BF; --line:#21303C;
+  --accent:#4FB7DC; --accent-soft:#12303D; --signal:#F0B34A; --ok:#4DC27E;
+  --code-bg:#070C11; --code-ink:#CFE3EC; --code-dim:#5E7584; --code-key:#7FD0EC; --code-val:#F3C36B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:var(--step-0);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:root[data-lang="ar"] body{font-family:var(--f-ar)}
+:root[data-lang="en"] .ar,:root[data-lang="ar"] .en{display:none!important}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+
+.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-block:clamp(32px,6vw,88px)}
+@media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr)}}
+
+/* identity column */
+.id{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);align-self:start;display:flex;flex-direction:column;gap:28px}
+@media (max-width:960px){.id{position:static}}
+.topbar{display:flex;gap:8px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--step--1);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lang{margin-inline-start:auto;font:600 .9375rem var(--f-ar);background:var(--ink);color:var(--surface);border:1px solid var(--ink);border-radius:999px;padding:6px 18px;cursor:pointer}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.name{font-size:var(--step-4);font-weight:700;letter-spacing:-.02em}
+:root[data-lang="ar"] .name{letter-spacing:0}
+.role{font-size:var(--step-1);font-weight:600;color:var(--accent);margin-top:6px}
+.pitch{color:var(--muted);max-width:42ch;font-size:var(--step-1);line-height:1.55}
+.pitch b{color:var(--ink);font-weight:600}
+nav.toc{display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:flex;align-items:center;gap:12px;color:var(--muted);font:500 var(--step--1) var(--f-mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 0}
+:root[data-lang="ar"] nav.toc a{font-family:var(--f-ar);letter-spacing:0;font-size:.9rem}
+nav.toc a::before{content:"";width:28px;height:1px;background:currentColor;transition:width .2s}
+nav.toc a:hover,nav.toc a.on{color:var(--ink);text-decoration:none}
+nav.toc a:hover::before,nav.toc a.on::before{width:56px;background:var(--accent)}
+@media (max-width:960px){nav.toc{display:none}}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links span{display:inline-flex;align-items:center;gap:6px;font:500 var(--step--1) var(--f-mono);color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px}
+.links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.links svg{width:15px;height:15px;fill:currentColor}
+
+/* content column */
+main{display:flex;flex-direction:column;gap:clamp(48px,6vw,72px);min-width:0}
+section{scroll-margin-top:32px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.eyebrow{font:500 var(--step--1) var(--f-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+:root[data-lang="ar"] .eyebrow{font-family:var(--f-ar);letter-spacing:0;font-size:.9rem}
+h2{font-size:var(--step-3);font-weight:700;letter-spacing:-.015em}
+:root[data-lang="ar"] h2{letter-spacing:0}
+.lede{color:var(--muted);max-width:62ch}
+
+/* signal trace (hero) */
+.trace{background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden;font-family:var(--f-mono);font-size:.8125rem;line-height:1.55;direction:ltr;text-align:left}
+.trace-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #ffffff14;color:var(--code-dim)}
+.trace-head i{width:9px;height:9px;border-radius:50%;background:#ffffff22}
+.trace-head span{margin-left:auto}
+.trace ol{list-style:none;margin:0;padding:8px 0}
+.trace li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:9px 16px;border-left:2px solid transparent}
+.trace li.live{border-left-color:var(--code-val);background:#ffffff08}
+.tag{font-size:.6875rem;font-weight:500;letter-spacing:.06em;border-radius:4px;padding:1px 0;text-align:center;align-self:start;margin-top:2px}
+.t-lab{background:#2D6A4F;color:#D8F3DC}.t-pos{background:#7A4E12;color:#FCE7C3}.t-wa{background:#155E4B;color:#C9F5E4}.t-gov{background:#2F3E6B;color:#D6E0FF}
+.raw{color:var(--code-dim);overflow-wrap:anywhere}
+.raw b{color:var(--code-key);font-weight:500}.raw em{color:var(--code-val);font-style:normal}
+.out{color:var(--code-ink)}
+.out::before{content:"→ ";color:var(--code-val)}
+.trace-foot{padding:10px 16px;border-top:1px solid #ffffff14;color:var(--code-dim);display:flex;flex-wrap:wrap;gap:6px 18px}
+.trace-foot b{color:var(--code-ink);font-weight:500}
+
+/* numbers */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:2px}
+.fact strong{font:600 var(--step-2) var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.fact span{font-size:var(--step--1);color:var(--muted);line-height:1.4}
+
+/* case studies */
+.case{border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.case-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.case h3{font-size:var(--step-2);font-weight:650}
+.proto{font:500 .75rem var(--f-mono);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 8px;direction:ltr}
+.case p{color:var(--muted);max-width:64ch}
+.case p b{color:var(--ink);font-weight:600}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pts li{position:relative;padding-inline-start:20px;max-width:66ch}
+.pts li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:8px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 .75rem var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;direction:ltr}
+.result{font-size:var(--step--1);display:flex;gap:10px;align-items:flex-start;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.result::before{content:"";flex:none;width:8px;height:8px;margin-top:.5em;border-radius:50%;background:var(--ok)}
+
+/* products */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.prod-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prod h3{font-size:var(--step-1);font-weight:650}
+.prod small{font:500 .6875rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.prod p{color:var(--muted);font-size:.9375rem}
+
+/* experience */
+.xp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding-top:22px}
+@media (max-width:640px){.xp{grid-template-columns:minmax(0,1fr)}}
+.when{font:500 var(--step--1) var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:4px;font-variant-numeric:tabular-nums}
+.xp h3{font-size:var(--step-1);font-weight:650}
+.xp .org{color:var(--accent);font-weight:500}
+.xp-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+@media (max-width:640px){.stack{grid-template-columns:minmax(0,1fr)}}
+.stack h3{font:500 var(--step--1) var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+:root[data-lang="ar"] .stack h3{font-family:var(--f-ar);letter-spacing:0;font-size:.9rem}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:18px}
+.contact h2{font-size:var(--step-3)}
+.copyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copyrow code{font:500 var(--step-1) var(--f-mono);user-select:all;direction:ltr}
+.btn{font:600 var(--step--1) var(--f-sans);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+:root[data-lang="ar"] .btn{font-family:var(--f-ar)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#1F9D55;color:#fff;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.wa svg{width:15px;height:15px;fill:currentColor}
+footer{color:var(--muted);font-size:var(--step--1);font-family:var(--f-mono)}
+
+/* data-flow diagrams */
+.flow{display:flex;align-items:stretch;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.node{flex:1 1 0;min-width:108px;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.node b{font-size:.875rem;font-weight:600;color:var(--ink);line-height:1.3}
+.node span{font:500 .6875rem var(--f-mono);color:var(--muted);line-height:1.35}
+.node.src{border-color:color-mix(in srgb,var(--signal) 45%,var(--line))}
+.node.dst{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.node.dst b{color:var(--accent)}
+.arr{flex:none;width:26px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.arr::before{content:"";width:14px;height:2px;background:currentColor}
+.arr::after{content:"";border:5px solid transparent;border-left:6px solid currentColor;margin-left:-1px}
+:root[dir="rtl"] .arr{transform:scaleX(-1)}
+@media (max-width:640px){.flow{flex-direction:column}.node{min-width:0}.arr{width:auto;height:22px;transform:rotate(90deg)}:root[dir="rtl"] .arr{transform:rotate(90deg)}}
+.flow-note{font:500 .75rem var(--f-mono);color:var(--muted)}
+
+/* collapsible detail */
+details.more{border-top:1px dashed var(--line);padding-top:10px}
+details.more summary{cursor:pointer;list-style:none;font:600 var(--step--1) var(--f-sans);color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+:root[data-lang="ar"] details.more summary{font-family:var(--f-ar)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";font:600 1rem var(--f-mono);width:1ch}
+details.more[open] summary::before{content:"−"}
+details.more > div{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.headline{font-size:var(--step-1);font-weight:600;color:var(--ink);max-width:60ch;line-height:1.45}
+
+/* identity extras */
+.who{display:flex;align-items:center;gap:18px}
+.avatar{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 1.5rem var(--f-mono);color:var(--accent);background:var(--accent-soft);border:2px solid color-mix(in srgb,var(--accent) 35%,var(--line));overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.cta{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cta p{font-size:.9375rem;color:var(--muted)}
+.cta p b{color:var(--ink)}
+.cta .row{display:flex;flex-wrap:wrap;gap:8px}
+.cta .btn{text-decoration:none;display:inline-flex;align-items:center}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="shell">
+  <!-- ============ IDENTITY ============ -->
+  <aside class="id">
+    <div class="topbar">
+      <span class="status"><i class="dot"></i><span class="en">Shipping at Agyad Tech</span><span class="ar">أعمل حاليًا في أجياد التقنية</span></span>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">عربي</button>
+    </div>
+    <div class="who">
+      <div class="avatar"><img src="photo.jpg" alt="Omar Kamal" width="96" height="96"></div>
+      <div>
+        <h1 class="name"><span class="en">Omar Kamal</span><span class="ar">عمر كمال</span></h1>
+        <p class="role"><span class="en">Software Engineer · .NET · Full-Stack · Systems Integration</span><span class="ar">مهندس برمجيات · ‎.NET · Full-Stack · تكامل الأنظمة</span></p>
+      </div>
+    </div>
+    <p class="pitch">
+      <span class="en">I helped rebuild a legacy desktop hospital and pharmacy suite as modern web apps now used across Saudi clinics, and I build the parts most teams avoid: <b>connecting it to lab analyzers, payment terminals, WhatsApp Business and government platforms</b> so data arrives by itself, correct and on time.</span>
+      <span class="ar">شاركت في إعادة بناء نظام مستشفيات وصيدليات قديم يعمل على سطح المكتب ليصبح تطبيقات ويب حديثة تعمل في عيادات داخل السعودية، وأتخصص في الجزء الذي يتجنبه أغلب الفرق: <b>ربط النظام بأجهزة المختبر، وأجهزة الدفع، وواتساب الأعمال، والمنصات الحكومية</b> بحيث تصل البيانات وحدها، صحيحة وفي وقتها.</span>
+    </p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#work"><span class="en">Integrations</span><span class="ar">التكاملات</span></a>
+      <a href="#products"><span class="en">Products</span><span class="ar">المنتجات</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
+      <a href="#stack"><span class="en">Stack</span><span class="ar">التقنيات</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+    </nav>
+    <div class="links">
+      <a href="https://github.com/omarkamal1810" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/omarkamal1810" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85zm4.94 12.24V6.17H2.54v7.22zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.22 2.4 3.93c0 .7.52 1.25 1.32 1.25zm4.9 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.64v3.85h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22z"/></svg>LinkedIn</a>
+      <a href="#contact"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.22l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.38-4.71 2.83L15 11.1zM14.97 12.2 9.36 8.76 8 9.58l-1.36-.82-5.61 3.45A1 1 0 0 0 2 13h12a1 1 0 0 0 .97-.8M1 11.1l4.71-2.89L1 5.38z"/></svg>Email</a>
+      <a href="https://wa.me/966547102075" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 2.33A7.9 7.9 0 0 0 1.17 11.9L0 16l4.2-1.1a7.9 7.9 0 0 0 3.78.96A7.9 7.9 0 0 0 13.6 2.33M8 14.53a6.6 6.6 0 0 1-3.35-.92l-.24-.14-2.5.65.67-2.43-.16-.25A6.57 6.57 0 1 1 8 14.53m3.6-4.92c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.45.1-.51.64-.63.78-.23.15-.43.05a5.4 5.4 0 0 1-2.69-2.35c-.2-.35.2-.32.58-1.08a.37.37 0 0 0-.02-.34c-.05-.1-.45-1.08-.61-1.48s-.33-.33-.45-.34h-.38a.73.73 0 0 0-.53.25 2.2 2.2 0 0 0-.69 1.65 3.9 3.9 0 0 0 .8 2.04 8.8 8.8 0 0 0 3.37 2.98c1.25.54 1.74.59 2.37.49.38-.06 1.17-.48 1.34-.94s.17-.86.12-.94-.18-.13-.38-.23"/></svg>WhatsApp</a>
+    </div>
+    <div class="cta">
+      <p><b><span class="en">Open to new roles.</span><span class="ar">متاح لفرص جديدة.</span></b> <span class="en">Senior .NET, integration or healthcare-software teams in the Gulf or remote. Based in Al-Khobar.</span><span class="ar">فرق ‎.NET والتكاملات وبرمجيات القطاع الصحي في الخليج أو عن بُعد. مقيم في الخبر.</span></p>
+      <div class="row">
+        <a class="btn" href="Omar-Kamal-Hares-CV.pdf" target="_blank" rel="noopener"><span class="en">Download CV</span><span class="ar">تحميل السيرة الذاتية</span></a>
+        <a class="btn wa" href="https://wa.me/966547102075" target="_blank" rel="noopener"><span class="en">WhatsApp</span><span class="ar">واتساب</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <main>
+    <section id="top" aria-label="Signal trace">
+      <div class="trace" role="img" aria-label="Messages from a lab analyzer, a payment terminal, WhatsApp and ZATCA, each turned into a saved record">
+        <div class="trace-head"><i></i><i></i><i></i><span>integration-log · live</span></div>
+        <ol id="traceList">
+          <li class="live"><span class="tag t-lab">LAB</span><div><div class="raw">&lt;SEND&gt;&lt;M&gt;<b>MQ3000</b>|SN…&lt;/M&gt;&lt;I&gt;sample|06:40|1|<em>0770591</em>&lt;/I&gt;&lt;R&gt;…<b>HbA1c</b>|<em>6.7</em>…&lt;/R&gt;&lt;/SEND&gt;</div><div class="out">HbA1c 6.7 % matched to visit, saved, waiting for technician approval</div></div></li>
+          <li><span class="tag t-lab">HL7</span><div><div class="raw"><b>MSH</b>|$~\&amp;|HumaCount|…|<b>ORU^R01</b>|… <b>OBX</b>|1|NM|<em>WBC</em>|…|<em>7.4</em>|10^3/uL</div><div class="out">CBC panel mapped by device code, ACK sent (MSA|AA)</div></div></li>
+          <li><span class="tag t-pos">ECR</span><div><div class="raw"><b>SALE</b> amount=<em>230.00</em> SAR · terminal=<em>T-04</em> · scheme=<b>mada</b></div><div class="out">Approved on the card terminal, invoice marked paid, no re-typing</div></div></li>
+          <li><span class="tag t-wa">WA</span><div><div class="raw"><b>template</b>=lab_result_ready · vars=[patient, file_no] · <b>file</b>=result.pdf</div><div class="out">Queued, consent checked, sent to the patient's WhatsApp</div></div></li>
+          <li><span class="tag t-gov">ZATCA</span><div><div class="raw"><b>credit-note</b> for cancelled invoice · <b>status</b>=<em>REPORTED</em></div><div class="out">E-invoice reported, tax report reconciled</div></div></li>
+        </ol>
+        <div class="trace-foot"><span>.NET 8 · Blazor Server</span><span>SQL Server 2014+</span><span><b>sample data</b>, no patient information</span></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>4+</strong><span class="en">years building production software</span><span class="ar">سنوات في بناء برمجيات إنتاجية</span></div>
+        <div class="fact"><strong>650+</strong><span class="en">commits to the hospital system</span><span class="ar">Commit على نظام المستشفيات</span></div>
+        <div class="fact"><strong>11</strong><span class="en">automated WhatsApp patient messages</span><span class="ar">رسالة واتساب تلقائية للمرضى</span></div>
+        <div class="fact"><strong>4</strong><span class="en">lab analyzer drivers, first one live</span><span class="ar">أجهزة تحاليل مربوطة، أولها يعمل فعليًا</span></div>
+      </div>
+    </section>
+
+    <!-- ===== INTEGRATIONS ===== -->
+    <section id="work">
+      <p class="eyebrow"><span class="en">Selected integrations</span><span class="ar">تكاملات مختارة</span></p>
+      <h2><span class="en">Where the software meets the clinic floor</span><span class="ar">حين يلتقي النظام بأرض العيادة</span></h2>
+
+      <article class="case">
+        <div class="case-top"><h3><span class="en">Lab analyzers → patient records (LIS)</span><span class="ar">أجهزة التحاليل ← ملف المريض (LIS)</span></h3><span class="proto">TCP · HL7 2.x · ASTM</span></div>
+        <p class="headline"><span class="en">Results now travel from the analyzer to the patient's file with no typing. The first device is live at a medical complex.</span><span class="ar">النتيجة تنتقل الآن من جهاز التحليل إلى ملف المريض بدون كتابة يدوية. أول جهاز يعمل فعليًا في مجمع طبي.</span></p>
+        <div class="flow" role="img" aria-label="Analyzer to LabBridge to API to queue to patient record">
+          <div class="node src"><b><span class="en">Analyzer</span><span class="ar">جهاز التحليل</span></b><span>MQ-3000 · HumaCount · Mindray</span></div><i class="arr"></i>
+          <div class="node"><b>LabBridge</b><span>Windows service · heartbeat</span></div><i class="arr"></i>
+          <div class="node"><b>/api/lis</b><span>key auth · SHA-256 dedupe</span></div><i class="arr"></i>
+          <div class="node"><b><span class="en">Queue + processor</span><span class="ar">طابور ومعالج</span></b><span>atomic claim · retries</span></div><i class="arr"></i>
+          <div class="node dst"><b><span class="en">Patient record</span><span class="ar">ملف المريض</span></b><span>awaiting approval</span></div>
+        </div>
+        <details class="more"><summary><span class="en">How it works</span><span class="ar">التفاصيل الفنية</span></summary><div>
+          <p><span class="en">Lab technicians were reading results off analyzer screens and typing them in. I designed the lab-device module and <b>LabBridge</b>, a small Windows service that receives results from the machines and writes them to the right patient, test and field.</span><span class="ar">كان فنيو المختبر يقرؤون النتائج من شاشة الجهاز ويكتبونها يدويًا. صممت وحدة أجهزة المختبر وخدمة <b>LabBridge</b> التي تستقبل النتائج من الأجهزة وتكتبها للمريض والتحليل والخانة الصحيحة.</span></p>
+          <ul class="pts">
+            <li><span class="en">A driver per analyzer, each parsing its own wire format from real captured traffic.</span><span class="ar">Driver مستقل لكل جهاز، مبني على رسائل حقيقية ملتقطة من الأجهزة.</span></li>
+            <li><span class="en">"Reprocess" re-runs messages after a mapping fix; nothing is lost while the bridge is down.</span><span class="ar">زر «إعادة معالجة» بعد تصحيح الربط، ولا تضيع أي نتيجة إذا توقفت الخدمة.</span></li>
+            <li><span class="en">Check-digit sample numbers, visit matching across split invoices, a lost-update guard, and a badge showing device vs. hand-edited results.</span><span class="ar">رقم عينة برقم تحقق، ومطابقة الزيارة عبر أكثر من فاتورة، وحماية من الكتابة فوق تعديلات الآخرين، وشارة توضح مصدر كل نتيجة.</span></li>
+          </ul>
+          <div class="chips"><span>BackgroundService</span><span>REST API</span><span>xUnit · ~390 tests</span><span>45/45 e2e checks</span></div>
+        </div></details>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><h3><span class="en">WhatsApp Business platform + licence hub</span><span class="ar">منصة واتساب الأعمال + مركز التراخيص</span></h3><span class="proto">Meta BSP · ECDSA</span></div>
+        <p class="headline"><span class="en">11 patient messages sent automatically on official WhatsApp, sold to clinics as a paid add-on.</span><span class="ar">11 نوعًا من رسائل المرضى تُرسل تلقائيًا عبر واتساب الرسمي، وتُباع للعيادات كخدمة إضافية مدفوعة.</span></p>
+        <div class="flow" role="img" aria-label="Clinic screen to outbox to provider adapter to patient, gated by the licence hub">
+          <div class="node src"><b><span class="en">Clinic event</span><span class="ar">حدث في النظام</span></b><span>booking · invoice · result</span></div><i class="arr"></i>
+          <div class="node"><b>Outbox</b><span>consent · throttle · retry</span></div><i class="arr"></i>
+          <div class="node"><b><span class="en">Licence gate</span><span class="ar">بوابة الترخيص</span></b><span>ECDSA-signed licence</span></div><i class="arr"></i>
+          <div class="node"><b><span class="en">Provider adapter</span><span class="ar">محوّل المزوّد</span></b><span>Zagel · Bevatel</span></div><i class="arr"></i>
+          <div class="node dst"><b><span class="en">Patient's WhatsApp</span><span class="ar">واتساب المريض</span></b><span>template + PDF</span></div>
+        </div>
+        <details class="more"><summary><span class="en">How it works</span><span class="ar">التفاصيل الفنية</span></summary><div>
+          <p><span class="en">Clinics were messaging patients through an unofficial gateway. I replaced it with a <b>provider-agnostic module</b> on official Meta providers, plus a standalone licensing app so the company can enable WhatsApp per customer and per branch.</span><span class="ar">كانت العيادات ترسل عبر بوابة غير رسمية. استبدلتها <b>بوحدة لا ترتبط بمزوّد واحد</b> على مزودي Meta الرسميين، ومعها تطبيق تراخيص مستقل لتفعيل الخدمة لكل عميل ولكل فرع.</span></p>
+          <ul class="pts">
+            <li><span class="en">Events: bookings, reminders, invoices, lab and radiology results, visit reports, sick leave and attendance certificates.</span><span class="ar">الأحداث: الحجز، والتذكير، والفواتير، ونتائج المختبر والأشعة، وتقارير الزيارة، والإجازات المرضية وشهادات الحضور.</span></li>
+            <li><span class="en">Licence hub: activation codes, hashed instance tokens, AES-GCM secrets and a 7-day offline grace, so customers never touch provider keys.</span><span class="ar">مركز التراخيص: أكواد تفعيل، ورموز مخزنة مشفرة، وأسرار بـ AES-GCM، وسماح 7 أيام عند الانقطاع، فلا يتعامل العميل مع مفاتيح المزوّد.</span></li>
+          </ul>
+          <div class="chips"><span>IHostedService</span><span>Adapter pattern</span><span>MudBlazor</span><span>Cryptography</span></div>
+        </div></details>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><h3><span class="en">Card terminals at the cashier (ECR)</span><span class="ar">أجهزة الدفع عند الكاشير (ECR)</span></h3><span class="proto">mada · Visa · Mastercard</span></div>
+        <p class="headline"><span class="en">One click sends the amount to the card terminal; the approved payment closes the invoice. No double entry.</span><span class="ar">ضغطة واحدة ترسل المبلغ لجهاز الشبكة، والعملية المعتمدة تُغلق الفاتورة. بدون إدخال مكرر.</span></p>
+        <div class="flow" role="img" aria-label="Invoice screen to ECRBridge to card terminal and back to the invoice">
+          <div class="node src"><b><span class="en">Invoice screen</span><span class="ar">شاشة الفاتورة</span></b><span>amount · reference</span></div><i class="arr"></i>
+          <div class="node"><b>ECRBridge</b><span>HTTP · vendor SDK · Serilog</span></div><i class="arr"></i>
+          <div class="node"><b><span class="en">Card terminal</span><span class="ar">جهاز الشبكة</span></b><span>mada · Visa · MC</span></div><i class="arr"></i>
+          <div class="node dst"><b><span class="en">Invoice paid</span><span class="ar">فاتورة مدفوعة</span></b><span>transaction history</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><h3><span class="en">Compliance: ZATCA, NPHIES and RASD</span><span class="ar">الامتثال: زاتكا، نفيس، ورصد</span></h3><span class="proto">E-invoicing · Insurance · Drug track</span></div>
+        <p class="headline"><span class="en">Traced a backlog of 5,000+ unsent e-invoices and missing credit notes to their root causes on live clinic servers.</span><span class="ar">تتبعت تراكم أكثر من 5,000 فاتورة إلكترونية غير مرسلة وإشعارات دائنة ناقصة حتى أسبابها الجذرية على خوادم عيادات تعمل فعليًا.</span></p>
+        <div class="flow" role="img" aria-label="Invoices and claims to ZATCA, NPHIES and RASD">
+          <div class="node src"><b><span class="en">Invoice · claim · dispense</span><span class="ar">فاتورة · مطالبة · صرف</span></b><span>HIS · Pharmacy</span></div><i class="arr"></i>
+          <div class="node dst"><b>ZATCA</b><span>e-invoices · credit notes</span></div>
+          <div class="node dst"><b>NPHIES</b><span>insurance claims</span></div>
+          <div class="node dst"><b>RASD · SFDA</b><span>drug tracking</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section id="products">
+      <p class="eyebrow"><span class="en">Products</span><span class="ar">المنتجات</span></p>
+      <h2><span class="en">Products I work on every day</span><span class="ar">منتجات أعمل عليها يوميًا</span></h2>
+      <div class="grid2">
+        <div class="prod"><div class="prod-h"><h3>Agyad HIS</h3><small><span class="en">Rebuilt as web</span><span class="ar">إعادة بناء كويب</span></small></div><p><span class="en">Rebuilt from a licence-based desktop app (.NET Framework 3.x) into a web system since 2024: reception, doctors, lab, radiology, insurance, contracts and accounting. Blazor Server on .NET 8.</span><span class="ar">أُعيد بناؤه منذ 2024 من برنامج سطح مكتب (‎.NET Framework 3.x) إلى نظام ويب: استقبال، أطباء، مختبر، أشعة، تأمين، عقود ومحاسبة. Blazor Server على ‎.NET 8.</span></p></div>
+        <div class="prod"><div class="prod-h"><h3><span class="en">Agyad Pharmacy</span><span class="ar">نظام الصيدليات</span></h3><small><span class="en">Rebuilt as web</span><span class="ar">إعادة بناء كويب</span></small></div><p><span class="en">Rebuilt alongside the HIS as a web app: sales and purchase invoices, returns, prescriptions and dosage printing, SFDA drug codes, RASD and inventory accounting.</span><span class="ar">أُعيد بناؤه مع نظام المستشفيات كتطبيق ويب: فواتير البيع والشراء والمرتجعات، والوصفات وطباعة الجرعات، وأكواد الأدوية، ورصد، ومحاسبة المخزون.</span></p></div>
+        <div class="prod"><div class="prod-h"><h3><span class="en">Masari</span><span class="ar">مساري</span></h3><small><span class="en">Internal platform</span><span class="ar">منصة داخلية</span></small></div><p><span class="en">The company's request tracker between support, IT and development: workflow board, solution log, reports, audio notes, and a Telegram bot for alerts. .NET 10, deployed on IIS.</span><span class="ar">نظام الشركة لمتابعة الطلبات بين الدعم وIT والتطوير: لوحة مراحل، وسجل حلول، وتقارير، وتسجيلات صوتية، وبوت تيليجرام للتنبيهات. ‎.NET 10 على IIS.</span></p></div>
+        <div class="prod"><div class="prod-h"><h3><span class="en">Madar Aqar</span><span class="ar">مدار العقار</span></h3><small><span class="en">Own product</span><span class="ar">منتج شخصي</span></small></div><p><span class="en">Operations system for a Saudi real-estate office: properties, contracts, installments, A4 documents, audit trail and migrations, with an automated test suite.</span><span class="ar">نظام تشغيل مكتب عقاري سعودي: العقارات، والعقود، والدفعات، ومستندات A4، وسجل تدقيق، وترحيل للبيانات، مع اختبارات آلية.</span></p></div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience">
+      <p class="eyebrow"><span class="en">Experience</span><span class="ar">الخبرات</span></p>
+      <div class="xp">
+        <p class="when"><span class="en">2024 — Now</span><span class="ar">2024 — الآن</span></p>
+        <div class="xp-body">
+          <h3><span class="en">Software Engineer</span><span class="ar">مهندس برمجيات</span> · <span class="org"><span class="en">Agyad Tech (BelalSoft)</span><span class="ar">أجياد التقنية (بلال سوفت)</span></span></h3>
+          <p class="lede"><span class="en">Saudi software house serving the medical, pharmacy and finance sectors since 1989. One of six developers on the product team.</span><span class="ar">شركة برمجيات سعودية تخدم القطاع الطبي والصيدليات والقطاع المالي منذ 1989. أحد ستة مطورين في فريق المنتجات.</span></p>
+          <ul class="pts">
+            <li><span class="en">Started with 3 months in support and training on the legacy desktop system (.NET Framework 3.x): trained clinic staff, solved customer issues and analysed its workflows and database before the rebuild.</span><span class="ar">بدأت بثلاثة أشهر في الدعم والتدريب على النظام القديم (‎.NET Framework 3.x): دربت موظفي العيادات، وحللت مشكلات العملاء، ودرست سير العمل وقاعدة البيانات قبل إعادة البناء.</span></li>
+            <li><span class="en">One of six developers rebuilding the company's licence-based desktop HIS and Pharmacy products (.NET Framework 3.x) as web applications on .NET 8 since 2024; both are live at customers.</span><span class="ar">أحد ستة مطورين يعيدون بناء نظامي المستشفيات والصيدليات من برامج سطح مكتب (‎.NET Framework 3.x) إلى تطبيقات ويب على ‎.NET 8 منذ 2024، والنظامان يعملان لدى العملاء.</span></li>
+            <li><span class="en">Own the integration layer of the HIS: lab analyzers, payment terminals, WhatsApp Business and the licence hub.</span><span class="ar">مسؤول عن طبقة التكامل في نظام المستشفيات: أجهزة المختبر، وأجهزة الدفع، وواتساب الأعمال، ومركز التراخيص.</span></li>
+            <li><span class="en">Fix production issues in live clinic databases: invoice and contract logic, ZATCA reporting, permissions and reports, on SQL Server 2014–2016.</span><span class="ar">أعالج مشكلات الإنتاج على قواعد بيانات عيادات تعمل فعليًا: منطق الفواتير والعقود، وتقارير زاتكا، والصلاحيات والتقارير، على SQL Server 2014–2016.</span></li>
+            <li><span class="en">Write the customer and team guides for every module I ship, and produce training and promo videos for the sales team.</span><span class="ar">أكتب أدلة العملاء والفريق لكل وحدة أسلّمها، وأجهّز فيديوهات تدريبية وتسويقية لفريق المبيعات.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp">
+        <p class="when">2022 — 2023</p>
+        <div class="xp-body">
+          <h3><span class="en">Freelance Web Developer</span><span class="ar">مطور ويب مستقل</span></h3>
+          <ul class="pts">
+            <li><span class="en">Built e-commerce and e-learning sites for clients (ASP.NET MVC, Node/EJS, Bootstrap).</span><span class="ar">بنيت متاجر إلكترونية ومنصات تعليمية لعملاء (ASP.NET MVC، وNode/EJS، وBootstrap).</span></li>
+            <li><span class="en">Still take selected projects: booking websites and promo videos for beauty salons and clinics in the Eastern Province.</span><span class="ar">ما زلت أنفذ مشاريع مختارة: مواقع حجز وفيديوهات ترويجية لصالونات وعيادات في المنطقة الشرقية.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp">
+        <p class="when">2018 — 2023</p>
+        <div class="xp-body">
+          <h3><span class="en">B.Sc. Information Systems</span><span class="ar">بكالوريوس نظم المعلومات</span> · <span class="org"><span class="en">Fayoum University</span><span class="ar">جامعة الفيوم</span></span></h3>
+          <ul class="pts">
+            <li><span class="en">Faculty of Computers and Information, 2018 – 2022. Graduation project "Services On Way", graded Excellent.</span><span class="ar">كلية الحاسبات والمعلومات، 2018 – 2022. مشروع التخرج «Services On Way» بتقدير امتياز.</span></li>
+            <li><span class="en">ITI intensive Full-Stack .NET program, 2023, and ITI front-end summer internship, 2022.</span><span class="ar">برنامج ITI المكثف لتطوير الويب Full-Stack ‎.NET عام 2023، وتدريب صيفي Front-End في ITI عام 2022.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STACK ===== -->
+    <section id="stack">
+      <p class="eyebrow"><span class="en">Toolbox</span><span class="ar">الأدوات</span></p>
+      <div class="stack">
+        <div><h3><span class="en">Backend</span><span class="ar">الخلفية</span></h3><div class="chips"><span>C#</span><span>.NET 8 / 10</span><span>ASP.NET Core</span><span>EF Core</span><span>Dapper</span><span>Hangfire</span><span>Background services</span><span>REST APIs</span></div></div>
+        <div><h3><span class="en">Frontend</span><span class="ar">الواجهة</span></h3><div class="chips"><span>Blazor Server</span><span>MudBlazor</span><span>JavaScript</span><span>Angular</span><span>HTML / CSS</span><span>RTL / Arabic UI</span></div></div>
+        <div><h3><span class="en">Data &amp; reporting</span><span class="ar">البيانات والتقارير</span></h3><div class="chips"><span>SQL Server 2014+</span><span>T-SQL</span><span>QuestPDF</span><span>RDLC</span><span>ClosedXML</span><span>SQLite</span></div></div>
+        <div><h3><span class="en">Integration</span><span class="ar">التكامل</span></h3><div class="chips"><span>HL7 v2</span><span>ASTM</span><span>TCP / Serial</span><span>Webhooks</span><span>ECDSA / AES-GCM</span><span>Telegram Bot API</span></div></div>
+        <div><h3><span class="en">Saudi platforms</span><span class="ar">منصات سعودية</span></h3><div class="chips"><span>ZATCA</span><span>NPHIES</span><span>RASD</span><span>SFDA</span><span>Seha</span></div></div>
+        <div><h3><span class="en">Delivery</span><span class="ar">التسليم</span></h3><div class="chips"><span>Git</span><span>IIS</span><span>Azure</span><span>xUnit</span><span>Serilog</span><span>PowerShell</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="contact">
+        <p class="eyebrow"><span class="en">Contact</span><span class="ar">تواصل</span></p>
+        <h2><span class="en">Have a system that needs to talk to something?</span><span class="ar">عندك نظام يحتاج أن يتكلم مع جهاز أو منصة؟</span></h2>
+        <p class="lede"><span class="en">Based in Al-Khobar, Saudi Arabia. Open to senior .NET and integration roles in the Gulf or remote.</span><span class="ar">مقيم في الخبر، السعودية. متاح لفرص ‎.NET والتكاملات في الخليج أو عن بُعد.</span></p>
+        <div class="copyrow">
+          <code id="mail">okamal96@gmail.com</code>
+          <button class="btn" id="copyBtn" type="button"><span class="en">Copy email</span><span class="ar">نسخ الإيميل</span></button>
+        </div>
+        <div class="copyrow">
+          <code>+966 54 710 2075</code>
+          <a class="btn wa" href="https://wa.me/966547102075" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 2.33A7.9 7.9 0 0 0 1.17 11.9L0 16l4.2-1.1a7.9 7.9 0 0 0 3.78.96A7.9 7.9 0 0 0 13.6 2.33M8 14.53a6.6 6.6 0 0 1-3.35-.92l-.24-.14-2.5.65.67-2.43-.16-.25A6.57 6.57 0 1 1 8 14.53m3.6-4.92c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.45.1-.51.64-.63.78-.23.15-.43.05a5.4 5.4 0 0 1-2.69-2.35c-.2-.35.2-.32.58-1.08a.37.37 0 0 0-.02-.34c-.05-.1-.45-1.08-.61-1.48s-.33-.33-.45-.34h-.38a.73.73 0 0 0-.53.25 2.2 2.2 0 0 0-.69 1.65 3.9 3.9 0 0 0 .8 2.04 8.8 8.8 0 0 0 3.37 2.98c1.25.54 1.74.59 2.37.49.38-.06 1.17-.48 1.34-.94s.17-.86.12-.94-.18-.13-.38-.23"/></svg><span class="en">WhatsApp</span><span class="ar">واتساب</span></a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/omarkamal1810" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="Omar-Kamal-Hares-CV.pdf" target="_blank" rel="noopener"><span class="en">Download CV</span><span class="ar">تحميل السيرة الذاتية</span></a>
+        </div>
+      </div>
+      <footer>© 2026 Omar Kamal · <span class="en">Built by hand, no template.</span><span class="ar">مصمم يدويًا، بدون قالب جاهز.</span></footer>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('langBtn');
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.lang=l; root.dir=(l==='ar')?'rtl':'ltr';
+    btn.textContent=(l==='ar')?'English':'عربي';
+    try{localStorage.setItem('ok-lang',l)}catch(e){}
+  }
+  var saved='en'; try{saved=localStorage.getItem('ok-lang')||'en'}catch(e){}
+  setLang(saved);
+  btn.addEventListener('click',function(){setLang(root.getAttribute('data-lang')==='ar'?'en':'ar')});
+
+  var copy=document.getElementById('copyBtn'), mail=document.getElementById('mail');
+  copy.addEventListener('click',function(){
+    var done=function(){var s=copy.innerHTML;copy.textContent=root.getAttribute('data-lang')==='ar'?'تم النسخ':'Copied';setTimeout(function(){copy.innerHTML=s},1600)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(mail);var sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
+    try{navigator.clipboard.writeText(mail.textContent).then(done,fallback)}catch(e){fallback()}
+  });
+
+  // cycle the "live" highlight through the trace
+  var items=[].slice.call(document.querySelectorAll('#traceList li')), i=0;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){items[i].classList.remove('live');i=(i+1)%items.length;items[i].classList.add('live')},2600);
+  }
+
+  // highlight current section in the side nav
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    ['work','products','experience','stack','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
+})();
+</script>
+
+</body>
+</html>
